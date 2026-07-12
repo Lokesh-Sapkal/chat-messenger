@@ -1,3 +1,5 @@
+package com.chat_messenger.client;
+
 import java.net.*;
 import java.io.*;
 
@@ -21,14 +23,21 @@ class ChatClient
         BufferedReader bobj1 = new BufferedReader(new InputStreamReader(sobj.getInputStream()));
         BufferedReader bobj2 = new BufferedReader(new InputStreamReader(System.in));
 
+        String clientMsg = "", serverMsg = "";
         System.out.print("Enter the message for server : ");
-        String str1 = bobj2.readLine();
-        pobj.println(str1);
 
+        while(!(clientMsg = bobj2.readLine()).equalsIgnoreCase("end"))
+        {
+            pobj.println(clientMsg);
 
-
-        String str2 = bobj1.readLine();
-        System.out.println("server says : "+str2);
+            serverMsg = bobj1.readLine();
+            if((serverMsg == null) || (serverMsg.equalsIgnoreCase("end")))
+            {
+                break;
+            }
+            System.out.println("server says : "+serverMsg);
+            System.out.print("Enter the message for server : ");
+        }
 
         bobj2.close();
         bobj1.close();
