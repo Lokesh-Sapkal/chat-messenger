@@ -1,12 +1,15 @@
 # chat-messenger
 
-A simple client-server chat application built using Java Socket Programming (TCP). This project demonstrates real-time text communication between a client and a server through sockets while following a clean and modular project structure.
+A client-server chat application built using Java Socket Programming (TCP) that enables real-time text communication between two users. The application supports user nicknames and automatically stores chat conversations in timestamp-based log files for future reference.
 
 ## Features
 
 - Real-time client-server communication
 - TCP socket-based messaging
 - Continuous two-way chat
+- User nickname support
+- Automatic chat logging
+- Timestamp-based log file generation
 - Graceful chat termination using the `end` command
 - Modular package structure
 - Platform independent (Java Runtime Environment)
@@ -16,7 +19,8 @@ A simple client-server chat application built using Java Socket Programming (TCP
 - Java
 - Java Socket Programming
 - TCP/IP Networking
-- Java I/O Streams
+- Java I/O
+- java.time API
 
 ## Project Structure
 
@@ -31,6 +35,7 @@ chat-messenger/
 │           └── server/
 │               └── ChatServer.java
 │
+├── logs
 ├── README.md
 ├── LICENSE
 └── .gitignore
@@ -41,8 +46,9 @@ chat-messenger/
 1. Start the server.
 2. Start the client.
 3. The client connects to the server using TCP.
-4. Both users can exchange text messages.
-5. Typing `end` on either side terminates the chat gracefully.
+4. Enter user nick names.
+5. Both users can exchange text messages.
+6. Typing `end` on either side terminates the chat gracefully.
 
 ## How to Run
 
@@ -67,10 +73,8 @@ java com.chat_messenger.client.ChatClient
 
 ## Future Enhancements
 
-- Chat logging with timestamps
 - GUI using Java Swing
 - File sharing
-- User nicknames
 - Message encryption
 
 ## Learning Outcomes
@@ -80,6 +84,8 @@ java com.chat_messenger.client.ChatClient
 - Client-Server Architecture
 - Network Programming
 - Java Input/Output Streams
+- File handling
+- Timestamp-based file name
 
 ## License
 
