@@ -14,29 +14,30 @@ class ChatClient
 {
     public static void main(String A[]) throws IOException
     {
-
-
         Socket sobj = new Socket("localhost",3100);
-
 
         PrintStream pobj = new PrintStream(sobj.getOutputStream());
         BufferedReader bobj1 = new BufferedReader(new InputStreamReader(sobj.getInputStream()));
         BufferedReader bobj2 = new BufferedReader(new InputStreamReader(System.in));
 
-        String clientMsg = "", serverMsg = "";
-        System.out.print("Enter the message for server : ");
+        String userName = "", clientMsg = "", serverMsg = "";
+
+        System.out.print("What is your name : ");
+        userName = bobj2.readLine();
+
+        System.out.print("Enter the message : ");
 
         while(!(clientMsg = bobj2.readLine()).equalsIgnoreCase("end"))
         {
-            pobj.println(clientMsg);
+            pobj.println(userName+" : "+clientMsg);
 
             serverMsg = bobj1.readLine();
             if((serverMsg == null) || (serverMsg.equalsIgnoreCase("end")))
             {
                 break;
             }
-            System.out.println("server says : "+serverMsg);
-            System.out.print("Enter the message for server : ");
+            System.out.println(serverMsg);
+            System.out.print("Enter the message : ");
         }
 
         bobj2.close();

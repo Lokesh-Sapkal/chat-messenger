@@ -1,0 +1,15 @@
+Rahul : Hi
+			Prem : Hello
+Rahul : How are you?
+			Prem : I'm good.
+Rahul : ok
+			Prem : and you?
+Rahul : I'm fine.
+			Prem : so where are you?
+Rahul : I am just coming from my office.
+			Prem : ok
+Rahul : and you?
+			Prem : at home.
+Rahul : ok
+			Prem : ok bye.
+Rahul : bye
