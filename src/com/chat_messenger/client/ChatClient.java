@@ -34,6 +34,7 @@ class ChatClient
             serverMsg = bobj1.readLine();
             if((serverMsg == null) || (serverMsg.equalsIgnoreCase("end")))
             {
+                System.out.println("Chat ended by server.");
                 break;
             }
             System.out.println(serverMsg);

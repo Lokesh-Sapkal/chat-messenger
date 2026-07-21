@@ -25,15 +25,25 @@ class ChatServer
         PrintStream pobj = new PrintStream(sobj.getOutputStream());
         BufferedReader bobj2 = new BufferedReader(new InputStreamReader(System.in));
 
-        String userName = "", fileName = "", clientMsg = "", serverMsg = "";
+        String userName = "", filePath = "", fileName = "", clientMsg = "", serverMsg = "";
 
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH-mm_dd-MM-yyyy");
         String timeStamp = now.format(formatter);
+
+        filePath = ".."+File.separator+"logs";
+        File dir = new File(filePath);
+        if(!(dir.exists()) || !(dir.isDirectory()))
+        {
+            dir.mkdirs();
+        }
+        
         fileName = ".."+File.separator+"logs"+File.separator+timeStamp+".txt";
 
         System.out.print("What is your name : ");
         userName = bobj2.readLine();
+
+        DateTimeFormatter newFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
         try
         {
@@ -41,18 +51,27 @@ class ChatServer
 
             while((clientMsg = bobj1.readLine()) != null)
             {
-                System.out.println(clientMsg);
-                fileWriter.write(clientMsg+"\n\n");
+                now = LocalDateTime.now();
+                timeStamp = now.format(newFormatter);
+
+                System.out.println("["+timeStamp+"] "+clientMsg);
+                fileWriter.write("["+timeStamp+"] "+clientMsg+"\n\n");
+                fileWriter.flush();
                 
                 System.out.print("Enter the message : ");
                 serverMsg = bobj2.readLine();
+
+                now = LocalDateTime.now();
+                timeStamp = now.format(newFormatter);
+                
                 if(serverMsg.equalsIgnoreCase("end"))
                 {
                     pobj.println("end");
                     break;
                 }
-                fileWriter.write("\t\t\t"+userName+" : "+serverMsg+"\n\n");
-                pobj.println(userName+" : "+serverMsg);
+                fileWriter.write("\t\t\t["+timeStamp+"] "+userName+" : "+serverMsg+"\n\n");
+                fileWriter.flush();
+                pobj.println("["+timeStamp+"] "+userName+" : "+serverMsg);
             }
 
             fileWriter.close();

@@ -1,0 +1,18 @@
+[10:15:23] radha : Hey, did you push the login API?
+
+			[10:15:35] madhav : Yep pushed 10 mins ago to `dev` branch
+
+[10:17:55] radha : Cool. Getting 401 error on my end
+
+			[10:18:12] madhav : Ohh check the .env file. Token key changed
+
+[10:18:31] radha : Ahh got it. Working now ?
+
+			[10:18:50] madhav : Can we do a quick call at 4 to test chat?
+
+[10:19:05] radha :  Sure 4 works. Sending meet link
+
+			[10:19:31] madhav : [Link: meet.google.com/xyz-abc]
+
+[10:19:46] radha : Joined ??
+
