@@ -1,15 +1,17 @@
 # chat-messenger
 
-A client-server chat application built using Java Socket Programming (TCP) that enables real-time text communication between two users. The application supports user nicknames and automatically stores chat conversations in timestamp-based log files for future reference.
+A client-server chat application built using Java Socket Programming (TCP) that enables real-time text communication between two users. The application supports user nicknames, automatically creates log directories and stores chat conversations in timestamp-based log files with timestamps recorded for every exchanged message for future reference.
 
 ## Features
 
 - Real-time client-server communication
-- TCP socket-based messaging
-- Continuous two-way chat
+- TCP socket-based communication
+- Continuous two-way messaging
 - User nickname support
+- Automatic creation of the log directory
 - Automatic chat logging
 - Timestamp-based log file generation
+- Timestamp for every exchanged message
 - Graceful chat termination using the `end` command
 - Modular package structure
 - Platform independent (Java Runtime Environment)
@@ -19,8 +21,9 @@ A client-server chat application built using Java Socket Programming (TCP) that 
 - Java
 - Java Socket Programming
 - TCP/IP Networking
-- Java I/O
-- java.time API
+- Java I/O Streams
+- File Handling
+- Java Time API (java.time)
 
 ## Project Structure
 
@@ -36,6 +39,8 @@ chat-messenger/
 │               └── ChatServer.java
 │
 ├── logs
+│   └── HH-mm_dd-MM-yyyy.txt
+│
 ├── README.md
 ├── LICENSE
 └── .gitignore
@@ -43,12 +48,13 @@ chat-messenger/
 
 ## How It Works
 
-1. Start the server.
-2. Start the client.
+1. Start the server application.
+2. Start the client application.
 3. The client connects to the server using TCP.
-4. Enter user nick names.
-5. Both users can exchange text messages.
-6. Typing `end` on either side terminates the chat gracefully.
+4. Enter a nickname on both sides.
+5. Every conversation is automatically stored in a timestamp-based log file.
+6. Each chat message is recorded with its own timestamp.
+7. Typing `end` on either side terminates the chat gracefully.
 
 ## How to Run
 
@@ -80,12 +86,12 @@ java com.chat_messenger.client.ChatClient
 ## Learning Outcomes
 
 - Java Socket Programming
-- TCP/IP Communication
+- TCP/IP Networking
 - Client-Server Architecture
-- Network Programming
+- Network-based Application Development
 - Java Input/Output Streams
 - File handling
-- Timestamp-based file name
+- Date and Time API (java.time)
 
 ## License
 
